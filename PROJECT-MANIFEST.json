@@ -1,0 +1,159 @@
+{
+  "project_name": "Norralco E-commerce Platform",
+  "layout": "monorepo",
+  "framework": "next.js (client) + node.js (server)",
+  "generated_by": "AI Project Builder",
+  "generated_at": "2026-12-04T08:10:46.951Z",
+  "source_repository": "sjinnovation/base",
+  "module_count": 4,
+  "file_count": 62,
+  "routes": [
+    "/login",
+    "/signup",
+    "/pdfexport",
+    "/knowledge"
+  ],
+  "modules": [
+    {
+      "id": "login-user-management",
+      "title": "Login / User Management",
+      "included_via_dependency": false,
+      "reason": "Provides comprehensive user authentication (registration, login, forgot password), user profile management, and admin user CRUD operations as required for the User Account Module and Admin Dashboard.",
+      "adapted": true,
+      "env_vars": [
+        "LOGIN_USER_MANAGEMENT_ENABLED",
+        "SUPABASE_URL",
+        "SUPABASE_SERVICE_ROLE_KEY",
+        "VITE_SUPABASE_URL",
+        "VITE_SUPABASE_ANON_KEY",
+        "VITE_APP_NAME",
+        "VITE_APP_URL",
+        "RESEND_API_KEY",
+        "RESEND_FROM"
+      ],
+      "db_tables": [
+        "profiles",
+        "user_roles"
+      ],
+      "generated_files": [
+        "client/components/auth/LoginPage.tsx",
+        "client/components/auth/SignupPage.tsx",
+        "client/components/auth/AccessDenied.tsx",
+        "client/components/auth/ProtectedRoute.tsx",
+        "client/hooks/useAuth.tsx",
+        "client/lib/auth/types.ts",
+        "client/app/login/page.tsx",
+        "client/app/signup/page.tsx",
+        "server/routes/auth/service.js",
+        "server/routes/auth/index.js",
+        "server/routes/auth/config.js",
+        "supabase/functions/create-admin/index.ts",
+        "supabase/functions/admin-users/index.ts",
+        "supabase/functions/send-signup-emails/index.ts",
+        "supabase/migrations/001_login_user_management.sql",
+        "supabase/functions/config.example.toml"
+      ]
+    },
+    {
+      "id": "pdf-export",
+      "title": "PDF Export",
+      "included_via_dependency": false,
+      "reason": "Enables the generation and download of PDF documents, specifically for invoices and Instructions for Use (IFU) manuals.",
+      "adapted": true,
+      "env_vars": [
+        "PDF_EXPORT_ENABLED",
+        "PDF_EXPORT_LOG_EXPORTS",
+        "SUPABASE_URL",
+        "SUPABASE_SERVICE_ROLE_KEY"
+      ],
+      "db_tables": [
+        "pdf_export_presets",
+        "pdf_export_logs"
+      ],
+      "generated_files": [
+        "client/lib/pdfexport/types.ts",
+        "client/lib/pdfexport/pdfExport.ts",
+        "client/hooks/usePdfExport.ts",
+        "client/components/pdfexport/PdfExportButton.tsx",
+        "client/components/pdfexport/PdfExportTarget.tsx",
+        "client/app/pdfexport/page.tsx",
+        "server/routes/pdfexport/config.js",
+        "server/routes/pdfexport/service.js",
+        "server/routes/pdfexport/index.js",
+        "supabase/migrations/001_pdf_export.sql"
+      ]
+    },
+    {
+      "id": "knowledge-search",
+      "title": "Knowledge Service (Web, upload, listed files, media)",
+      "included_via_dependency": false,
+      "reason": "Supports the management and API-driven display of downloadable resources and videos, fulfilling the requirement for a Downloads & Video Library and associated API endpoints.",
+      "adapted": true,
+      "env_vars": [
+        "KNOWLEDGE_SERVICE_ENABLED",
+        "KNOWLEDGE_SERVICE_SYNC_DOCUMENTS",
+        "KNOWLEDGE_SERVICE_TRACK_UPLOADS",
+        "DXG_API_BASE_URL",
+        "VITE_API_BASE_URL",
+        "SUPABASE_URL",
+        "SUPABASE_SERVICE_ROLE_KEY"
+      ],
+      "db_tables": [
+        "knowledge_service_documents",
+        "knowledge_service_upload_tasks"
+      ],
+      "generated_files": [
+        "client/lib/apiClient.ts",
+        "client/lib/knowledgesearch/types.ts",
+        "client/lib/knowledgesearch/knowledgeService.ts",
+        "client/lib/supabaseClient.ts",
+        "client/hooks/useKnowledge.ts",
+        "client/hooks/useAuth.ts",
+        "client/components/knowledgesearch/KnowledgeDocuments.tsx",
+        "client/app/knowledge/page.tsx",
+        "client/app/login/page.tsx",
+        "server/routes/knowledgesearch/config.js",
+        "server/routes/knowledgesearch/service.js",
+        "server/routes/knowledgesearch/index.js",
+        "supabase/migrations/001_knowledge_service.sql"
+      ]
+    },
+    {
+      "id": "http-api-client",
+      "title": "HTTP API Client",
+      "included_via_dependency": false,
+      "reason": "Provides a foundational, typed HTTP API client necessary for interacting with the numerous custom backend APIs defined for products, cart, checkout, and media.",
+      "adapted": true,
+      "env_vars": [
+        "HTTP_API_CLIENT_ENABLED",
+        "HTTP_API_CLIENT_TIMEOUT_MS",
+        "HTTP_API_CLIENT_LOG_REQUESTS",
+        "DXG_API_BASE_URL",
+        "VITE_API_BASE_URL",
+        "SUPABASE_URL",
+        "SUPABASE_SERVICE_ROLE_KEY"
+      ],
+      "db_tables": [
+        "api_client_config",
+        "api_request_logs"
+      ],
+      "generated_files": [
+        "client/lib/httpapiclient/types.ts",
+        "client/lib/httpapiclient/apiClient.ts",
+        "client/hooks/useApiClient.ts",
+        "client/components/httpapiclient/ApiClientProvider.tsx",
+        "client/app/login/page.tsx",
+        "server/routes/httpapiclient/config.js",
+        "server/routes/httpapiclient/index.js",
+        "server/routes/httpapiclient/service.js",
+        "supabase/migrations/001_http_api_client.sql"
+      ]
+    }
+  ],
+  "common_env_vars": [
+    "SUPABASE_URL",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "VITE_SUPABASE_URL",
+    "VITE_SUPABASE_ANON_KEY"
+  ]
+}
